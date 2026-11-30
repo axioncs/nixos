@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, osConfig, ... }:
 
 let
   assets = "${config.home.homeDirectory}/nixos/assets";
@@ -99,7 +99,7 @@ in
               color = "on_surface_variant";
               font_family = "JetBrainsMono Nerd Font";
               opacity = 0.5;
-              title = "axioncs@nixos";
+              title = "${osConfig.axioncs.username}@${osConfig.axioncs.hostname}";
             };
           };
 

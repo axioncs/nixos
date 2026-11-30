@@ -181,7 +181,7 @@
         abbr s sudo
         abbr k pkill -9
         abbr yt yt-dlp
-        abbr u 'nh os switch ~/nixos -u'
+        abbr u 'nh os switch -u'
         abbr cb 'wl-copy'
       end
     '';

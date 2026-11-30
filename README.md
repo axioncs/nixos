@@ -4,6 +4,8 @@ Axion's NixOS flake config (Hyprland desktop, home-manager, agenix, lanzaboote).
 
 ![screenshot](./assets/screenshot.png)
 
+[Install](#install) · [Rebuild](#rebuilding-after-changes) · [Dev shells](#dev-shells) · [Music](#music-navidrome--feishin) · [Secrets](#secrets-agenix) · [Secure Boot](#secure-boot-lanzaboote) · [Credits](#credits)
+
 ## Install
 
 1. Boot a NixOS installer, partition your disks, mount at `/mnt`.
@@ -72,6 +74,41 @@ nh os switch ~/nixos
 ```
 
 Edit config files with `hx` (Helix). Flakes ignore untracked files, so `git add` new files before rebuilding.
+
+## Dev shells
+
+Project templates live in `dev-shells/` and are exposed as flake `templates`. In a project directory:
+
+```sh
+mkdev rust                       # init + git add + direnv allow
+nix flake init -t ~/nixos#rust   # manual equivalent, then: git add flake.nix; direnv allow
+```
+
+| Template | Contents |
+|---|---|
+| `empty` (default) | alejandra only |
+| `bigdata` | Hadoop, Kafka, Spark, DuckDB, PostgreSQL |
+| `c-cpp` (`c`, `cpp`) | gcc_latest, clang-tools, cmake, ninja, gdb, valgrind |
+| `go` | Go, gopls, golangci-lint, delve |
+| `java` | JDK 25, Maven, Gradle, Lombok |
+| `jupyter` | Python venv, JupyterLab, ipykernel |
+| `latex` | TeX Live (medium), latexmk, texlab, biber |
+| `ml` | numpy, pandas, scipy, scikit-learn, biopython, torch (CPU) |
+| `nix` | statix, deadnix, nix-tree, nvd |
+| `node` | Node.js, pnpm, yarn, TypeScript |
+| `office` | LibreOffice |
+| `python`, `python-ds` | Python venv + uv; plus numpy, pandas, scikit-learn, scraping |
+| `r`, `r-ds` | R + knitr, rmarkdown, TeX Live; plus tidyverse, statmod, extraDistr |
+| `rust` | fenix stable, rust-analyzer |
+| `shell` | shellcheck, shfmt |
+| `sql` | SQLite, DuckDB, PostgreSQL, pgcli, sqlfluff |
+| `typst` | typst, tinymist, typstyle |
+| `web` | Node.js, pnpm, Python (requests, bs4) |
+
+- Templates use `nixpkgs.url = "nixpkgs"`, which resolves to the system's pinned nixpkgs via the flake registry. Their `flake.lock` files are gitignored; each project locks on first use, update with `nix flake update`.
+- Flakes ignore untracked files, so `git add flake.nix` before entering a new shell (`mkdev` does it).
+- Positron is installed system-wide, not inside the shells.
+- To add a template: create `dev-shells/<name>/{flake.nix,.envrc}` and register it in `dev-shells/default.nix`.
 
 ## Music (Navidrome + Feishin)
 

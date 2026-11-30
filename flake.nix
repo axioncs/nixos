@@ -5,6 +5,11 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
 
+    nix-index-database = {
+      url = "github:nix-community/nix-index-database";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -113,6 +118,8 @@
     in
     {
       formatter = nixpkgs.legacyPackages.${axioncs.system}.alejandra;
+
+      templates = import ./dev-shells;
 
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
         inherit (axioncs) system;

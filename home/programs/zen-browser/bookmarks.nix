@@ -1,4 +1,4 @@
-{ ... }:
+{ config, ... }:
 
 {
   programs.zen-browser.profiles.default.bookmarks = {
@@ -174,7 +174,7 @@
           {
             name = "BSc SDS Study Guide";
             url =
-              "file:///home/axioncs/Study%20Materials/BSc_SDS_Study_Guide.html";
+              "file://${config.home.homeDirectory}/Study%20Materials/BSc_SDS_Study_Guide.html";
           }
         ];
       }
@@ -327,7 +327,7 @@
         bookmarks = [
           {
             name = "Gaming Route";
-            url = "file:///home/axioncs/Downloads/gaming-route.html";
+            url = "file://${config.home.homeDirectory}/Downloads/gaming-route.html";
           }
           {
             name = "SteamGridDB";

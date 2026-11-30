@@ -33,8 +33,8 @@ hl.bind(mod2 .. " + G", hl.dsp.exec_cmd("faugus-launcher"))
 hl.bind(mod2 .. " + S", hl.dsp.exec_cmd("feishin"))
 hl.bind(mod .. " + B", hl.dsp.exec_cmd("aula-s75pro"))
 --  Hypr Scipts
-hl.bind("CTRL + " .. mod .. " + A", hl.dsp.exec_cmd("~/.config/hypr/bin/hypr-lens"))
-hl.bind("CTRL + " .. mod .. " + Z", hl.dsp.exec_cmd("~/.config/hypr/bin/hypr-ocr"))
+hl.bind("CTRL + " .. mod .. " + A", hl.dsp.exec_cmd("noctalia msg screenshot-region --freeze-screen --no-save-to-file --copy-to-clipboard --pipe-to-command --pipe-command '~/.config/noctalia/bin/noctalia-lens'"))
+hl.bind("CTRL + " .. mod .. " + Z", hl.dsp.exec_cmd("noctalia msg screenshot-region --freeze-screen --no-save-to-file --no-copy-to-clipboard --pipe-to-command --pipe-command 'tesseract stdin stdout -l eng 2>/dev/null | wl-copy'"))
 
 --  Aria AI Assistant
 hl.bind(mod .. " + A", hl.dsp.workspace.toggle_special("aria"))

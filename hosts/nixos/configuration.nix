@@ -19,6 +19,7 @@
     ../../modules/nixos/sysctl.nix
     ../../modules/nixos/agenix.nix
     ../../modules/nixos/navidrome.nix
+    ../../modules/nixos/waydroid.nix
   ];
 
   networking.hostName = config.axioncs.hostname;

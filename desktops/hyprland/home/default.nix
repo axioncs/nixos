@@ -20,13 +20,5 @@ in
 
     extraConfig = lib.concatMapStrings (m: ''require("cfg/${m}")'' + "\n") mods;
   };
-
-  home.file.".config/hypr/bin/hypr-lens" = {
-    source = ../cfg/bin/hypr-lens;
-    executable = true;
-  };
-  home.file.".config/hypr/bin/hypr-ocr" = {
-    source = ../cfg/bin/hypr-ocr;
-    executable = true;
-  };
 }
+

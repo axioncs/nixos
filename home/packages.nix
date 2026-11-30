@@ -3,22 +3,10 @@
   inputs,
   ...
 }:
-
-let
-  myRPackages = with pkgs.rPackages; [
-    languageserver
-    tidyverse
-    extraDistr
-    statmod
-  ];
-  R-with-packages = pkgs.rWrapper.override { packages = myRPackages; };
-  RStudio-with-packages = pkgs.rstudioWrapper.override { packages = myRPackages; };
-in
 with pkgs;
 [
   corefonts
-  R-with-packages
-  RStudio-with-packages
+  positron-bin
   nwg-look
   libnotify
   xwayland-satellite
@@ -45,18 +33,14 @@ with pkgs;
   ripgrep
   fd
   tree
-  grimblast
   tesseract
   gh
   bat
   nh
   pipx
   uv
-  jupyter
-  gcc16
   nil
   nixd
-  texliveBasic
   texlab
   android-tools
   inputs.twintaillauncher.packages.${pkgs.stdenv.hostPlatform.system}.default

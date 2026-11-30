@@ -25,6 +25,7 @@
       "gamescope -W 1920 -H 1200 -r 120 -f --adaptive-sync --"
       "PROTON_FSR4_UPGRADE=1 PROTON_FSR4_RDNA3_UPGRADE=1 gamescope -W 1920 -H 1200 -r 120 -f --adaptive-sync --"
       "${config.home.homeDirectory}/.local/bin/linuwux gamescope -W 1920 -H 1200 -r 120 -f --adaptive-sync --"
+      "WINEDLLOVERRIDES=\"dxgi=n,b\""
     ];
   };
 }

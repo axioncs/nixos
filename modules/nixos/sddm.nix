@@ -7,12 +7,19 @@ let
     cp ${config.programs.hyprland.package}/share/wayland-sessions/hyprland.desktop \
        $out/share/wayland-sessions/
   '';
+  umbrielSession = pkgs.runCommand "umbriel-session-only" {
+    passthru.providedSessions = [ "umbriel" ];
+  } ''
+    mkdir -p $out/share/wayland-sessions
+    cp ${config.programs.umbriel.package}/share/wayland-sessions/umbriel.desktop \
+       $out/share/wayland-sessions/
+  '';
 in
 {
   services.displayManager.sddm.enable = true;
   services.displayManager.sddm.wayland.enable = true;
   services.displayManager.sddm.wayland.compositor = "kwin";
-  services.displayManager.sessionPackages = lib.mkForce [ hyprlandSession ];
+  services.displayManager.sessionPackages = lib.mkForce [ hyprlandSession umbrielSession ];
 
   services.displayManager.sddm.settings.Theme = {
     CursorTheme = "Bibata-Modern-Ice";

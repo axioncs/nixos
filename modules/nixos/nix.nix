@@ -1,6 +1,10 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
 {
+  imports = [ inputs.nix-index-database.nixosModules.nix-index ];
+
+  programs.nix-index-database.comma.enable = true;
+
   systemd.services.nix-daemon.path = [ pkgs.git ];
 
   nix.settings = {
@@ -10,7 +14,7 @@
       extra-trusted-public-keys = [
         "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
       ];
-      trusted-users = [ "root" "@wheel" ];
+      trusted-users = [ "root" ];
       experimental-features = [ "nix-command" "flakes" ];
       auto-optimise-store = true;
       netrc-file = config.age.secrets.nix-netrc.path;
@@ -18,10 +22,11 @@
 
     programs.nh = {
       enable = true;
+      flake = "/home/${config.axioncs.username}/nixos";
       clean = {
         enable = true;
         dates = "daily";
-        extraArgs = "--keep-since 3d";
+        extraArgs = "--keep-since 5d";
       };
     };
 
