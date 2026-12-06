@@ -1,4 +1,16 @@
-{ inputs, pkgs, ... }:
+{ inputs, lib, pkgs, ... }:
+let
+  questRewardTypes = [ "4" "2" "3" "1" ];
+  questTaskTypes = [
+    "WATCH_VIDEO"
+    "WATCH_VIDEO_ON_MOBILE"
+    "ACHIEVEMENT_IN_ACTIVITY"
+    "PLAY_ACTIVITY"
+    "PLAY_ON_DESKTOP"
+    "PLAY_ON_PLAYSTATION"
+    "PLAY_ON_XBOX"
+  ];
+in
 {
   imports = [ inputs.nixcord.homeModules.nixcord ];
   programs.nixcord = {
@@ -68,15 +80,6 @@
           quest-ban-warning-2026-08-26 = true;
         };
         allowChangingDangerousSettings = true;
-        autoCompleteQuestTypes = {
-          PLAY_ON_DESKTOP = true;
-          PLAY_ON_XBOX = true;
-          PLAY_ON_PLAYSTATION = true;
-          PLAY_ACTIVITY = true;
-          WATCH_VIDEO = true;
-          WATCH_VIDEO_ON_MOBILE = true;
-          ACHIEVEMENT_IN_ACTIVITY = true;
-        };
         questButtonBadgeCount = 9;
       };
       quickReply.enable = true;
@@ -93,6 +96,11 @@
     extraConfig.plugins = {
       musicRichPresence = {
         showLastFmLogo = true;
+      };
+      questify = {
+        autoCompleteQuestCombinations = lib.concatMap (
+          reward: map (task: "${reward}:${task}") questTaskTypes
+        ) questRewardTypes;
       };
     };
   };

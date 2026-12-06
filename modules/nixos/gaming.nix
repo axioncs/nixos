@@ -44,6 +44,11 @@ in
     };
   };
 
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
+
   environment.systemPackages = with pkgs; [
     libusb1
     usbutils

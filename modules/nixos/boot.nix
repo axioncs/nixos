@@ -25,8 +25,7 @@
     configurationLimit = 5;
   };
   boot.loader.efi.canTouchEfiVariables = true;
-  boot.kernelModules = [ "cfg80211" "ntsync" ];
-
+  boot.kernelModules = [ "cfg80211" "ntsync" "udmabuf" ];
   boot.initrd.kernelModules = [ "amdgpu" ];
 
   boot.plymouth.enable = true;

@@ -29,6 +29,12 @@
               (pkgs.texlive.withPackages (ps: [ ps.scheme-medium ]))
               pkgs.alejandra
             ];
+
+            shellHook = ''
+              export R_HOME="$(R RHOME)"
+              export R_LIBS_SITE="$(Rscript -e 'cat(paste(.libPaths(), collapse = ":"))')"
+              export PATH="$R_HOME/bin/exec:$PATH"
+            '';
           };
       });
 
