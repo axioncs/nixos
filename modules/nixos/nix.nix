@@ -35,7 +35,7 @@
     '';
 
   nixpkgs.config.allowUnfree = true;
-
+  nix.settings.warn-dirty = false;
   programs.nix-ld.enable = true;
   programs.nix-ld.libraries = with pkgs; [
     libX11

@@ -71,6 +71,7 @@
 
       ui_font_size = 16;
       window_decorations = "client";
+      restore_on_startup = "none";
     };
   };
 }
