@@ -42,9 +42,10 @@ Axion's NixOS flake config (Hyprland desktop, home-manager, agenix, lanzaboote).
    nix shell nixpkgs#sbctl -c sbctl create-keys
    sudo cp -a /var/lib/sbctl /mnt/var/lib/sbctl
 
-   # agenix machine key (root-only, decrypts secrets at boot)
+   # agenix machine key (post-quantum age identity, root-only, decrypts secrets at boot)
    sudo install -d -m700 /mnt/var/lib/agenix
-   sudo ssh-keygen -t ed25519 -N "" -C agenix -f /mnt/var/lib/agenix/id_ed25519
+   nix shell nixpkgs#age -c age-keygen -o id_pq
+   sudo install -m600 id_pq /mnt/var/lib/agenix/id_pq && shred -u id_pq
    ```
    Either restore your original machine key from backup, or generate a new one and re-create the secrets for it (see [Secrets](#secrets-agenix)).
 
@@ -58,7 +59,7 @@ Axion's NixOS flake config (Hyprland desktop, home-manager, agenix, lanzaboote).
    sudo chown -R <your-username>:users /mnt/home/<your-username>/nixos
    ```
 
-9. Reboot, log in, restore your personal age key to `~/.config/age/keys.txt` (see [Secrets](#secrets-agenix)), then apply home-manager (should happen automatically as part of the system activation via the flake, but to re-apply manually):
+9. Reboot, log in, restore your personal age key to `~/.config/age/keys-pq.txt` (see [Secrets](#secrets-agenix)), then apply home-manager (should happen automatically as part of the system activation via the flake, but to re-apply manually):
    ```sh
    nh os switch ~/nixos
    ```
@@ -123,10 +124,12 @@ Soulseek downloads (Nicotine+) land in `~/Music`. Navidrome (`modules/nixos/navi
 
 Encrypted secrets live in `secrets/*.age` and decrypt at activation to `/run/agenix/`. Every secret is encrypted to two recipients, listed in `secrets/agenix-rules.nix`. Declarations are in `modules/nixos/agenix.nix`.
 
+Both recipients are post-quantum age keys (`age1pq1…`, ML-KEM-768 + X25519 hybrid). Classic X25519 and SSH-key recipients [could be decrypted retroactively by a future quantum computer](https://age-encryption.org/pq-warning). age 1.4 refuses to mix PQ and classic recipients in one file, and SSH keys cannot be used as PQ recipients. Requires age 1.4 or newer (agenix bundles it).
+
 | Key | Location | Purpose |
 |---|---|---|
-| machine | `/var/lib/agenix/id_ed25519` (root-only) | Decrypts at boot. Must be on the root filesystem, `/home` isn't mounted during activation. |
-| personal | `~/.config/age/keys.txt` | Editing, re-encrypting, recovery. |
+| machine | `/var/lib/agenix/id_pq` (root-only) | Decrypts at boot. Must be on the root filesystem, `/home` isn't mounted during activation. |
+| personal | `~/.config/age/keys-pq.txt` | Editing, re-encrypting, recovery. |
 
 Never commit either private key. **Back both up offline.**
 
@@ -140,7 +143,7 @@ Create, edit or rotate a secret (opens `$EDITOR`):
 
 ```fish
 cd ~/nixos/secrets
-agenix -i ~/.config/age/keys.txt -e <name>.age
+agenix -i ~/.config/age/keys-pq.txt -e <name>.age
 git add -A; nh os switch ~/nixos
 ```
 
@@ -149,16 +152,21 @@ New secrets also need an entry in `secrets/agenix-rules.nix` and in `age.secrets
 After changing recipients in `secrets/agenix-rules.nix`, re-encrypt everything:
 
 ```fish
-agenix -i ~/.config/age/keys.txt -r
+agenix -i ~/.config/age/keys-pq.txt -r
 ```
 
-Check a secret decrypts:
+Check a secret decrypts, and that it is post-quantum:
 
 ```fish
-nix shell nixpkgs#age -c age -d -i ~/.config/age/keys.txt <name>.age | wc -c
+nix shell nixpkgs#age -c age -d -i ~/.config/age/keys-pq.txt <name>.age | wc -c
+nix shell nixpkgs#age -c age-inspect <name>.age
 ```
 
-Setting up your own keys: generate the personal key with `nix shell nixpkgs#age -c age-keygen -o ~/.config/age/keys.txt`, put its public key (`age-keygen -y`) and the machine public key (`/var/lib/agenix/id_ed25519.pub`) into `secrets/agenix-rules.nix`, delete the old `*.age`, and create each secret with `agenix -e`.
+Setting up your own keys:
+
+1. Generate the personal key: `nix shell nixpkgs#age -c age-keygen -o ~/.config/age/keys-pq.txt`.
+2. Generate the machine key (see [Install](#install) step 6), or on an installed system: `sudo nix shell nixpkgs#age -c age-keygen -o /var/lib/agenix/id_pq`.
+3. Put both public keys (`age-keygen -y <keyfile>`) into `secrets/agenix-rules.nix`, delete the old `*.age`, and create each secret with `agenix -e`.
 
 Intentionally outside agenix: Hermes API keys (`~/.hermes/.env`) and Surfshark credentials.
 
