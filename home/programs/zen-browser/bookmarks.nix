@@ -420,10 +420,6 @@
 
         bookmarks = [
           {
-            name = "Last.fm";
-            url = "https://www.last.fm/";
-          }
-          {
             name = "Rate Your Music";
             url = "https://rateyourmusic.com/";
           }

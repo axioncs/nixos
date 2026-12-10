@@ -31,7 +31,7 @@ Axion's NixOS flake config (Hyprland desktop, home-manager, agenix, lanzaboote).
    ```
 
 5. Handle machine-specific dependencies (skip any that don't apply):
-   - `secrets/*.age` are encrypted to the author's keys and won't decrypt for you. Either replace them with your own (see [Secrets](#secrets-agenix)), or remove `modules/nixos/agenix.nix` and its consumers: the `netrc-file`/`extraOptions` lines in `modules/nixos/nix.nix`, the rpc-secret in `home/programs/aria2.nix`, `steamGridDbKeyFile` in `home/programs/faugus-launcher/default.nix`, and `environmentFile` in `modules/nixos/navidrome.nix`.
+   - `secrets/*.age` are encrypted to the author's keys and won't decrypt for you. Either replace them with your own (see [Secrets](#secrets-agenix)), or remove `modules/nixos/agenix.nix` and its consumers: the `extraOptions` line in `modules/nixos/nix.nix`, the rpc-secret in `home/programs/aria2.nix`, and `steamGridDbKeyFile` in `home/programs/faugus-launcher/default.nix`.
    - `modules/nixos/boot.nix` uses `linuxPackages_cachyos-lto-znver4` (ThinLTO, built for Zen 4 only; it won't run on other CPUs) and AMD-specific kernel params (`amd_pstate=active`). Swap to `linuxPackages_cachyos` or a stock kernel if you're not on Zen 4.
    - `modules/nixos/boot.nix` also enables lanzaboote (Secure Boot) and force-disables systemd-boot. Keys must exist before install, see step 6. To skip Secure Boot, drop the `boot.lanzaboote` block and the `systemd-boot` mkForce.
    - `modules/nixos/desktop.nix` enables `chaotic.mesa-git` (bleeding-edge Mesa from nyx). Remove it if you want stable Mesa.
@@ -118,7 +118,6 @@ Soulseek downloads (Nicotine+) land in `~/Music`. Navidrome (`modules/nixos/navi
 - Keep Nicotine+'s incomplete-downloads directory outside `~/Music` so only finished files get indexed.
 - First run: open `http://127.0.0.1:4533`, create the admin user, then add the server in Feishin (type Navidrome, same URL).
 - In Feishin, set Settings → Playback → Audio Player to **MPV**.
-- Last.fm: Navidrome does the scrobbling. Enable it under Personal in the web UI, and enable Scrobble in Feishin's playback settings. The API key and secret live in the `navidrome-env` secret.
 
 ## Secrets (agenix)
 
@@ -133,11 +132,9 @@ Never commit either private key. **Back both up offline.**
 
 | Secret | Used by |
 |---|---|
-| `nix-netrc` | `modules/nixos/nix.nix` (`netrc-file`) |
 | `nix-github-token` | `modules/nixos/nix.nix` (`!include`, GitHub `access-tokens`) |
 | `aria2-rpc` | `home/programs/aria2.nix` (config is generated at service start) |
 | `steamgriddb` | `home/programs/faugus-launcher/` (merged into `config.json` on activation) |
-| `navidrome-env` | `modules/nixos/navidrome.nix` (`environmentFile`, `ND_LASTFM_*` variables) |
 
 Create, edit or rotate a secret (opens `$EDITOR`):
 

@@ -5,7 +5,6 @@
     enable = true;
     user = config.axioncs.username;
     group = "users";
-    environmentFile = config.age.secrets.navidrome-env.path;
     settings = {
       MusicFolder = "/home/${config.axioncs.username}/Music";
       Address = "127.0.0.1";

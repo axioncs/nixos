@@ -26,7 +26,6 @@ in
       adblock
       hidePodcasts
       shuffle
-      lastfm
       savePlaylists
       spicyLyrics
     ];

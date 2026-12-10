@@ -94,9 +94,6 @@ in
       };
     };
     extraConfig.plugins = {
-      musicRichPresence = {
-        showLastFmLogo = true;
-      };
       questify = {
         autoCompleteQuestCombinations = lib.concatMap (
           reward: map (task: "${reward}:${task}") questTaskTypes

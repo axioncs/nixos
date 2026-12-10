@@ -22,7 +22,7 @@ V.gaps_in                 = 5
 V.gaps_out                = 10
 
 -- Window styling
-V.opacity_focused         = 0.85
+V.opacity_focused         = 0.95
 V.opacity_unfocused       = 0.80
 V.rounding                = 15
 

@@ -17,7 +17,6 @@
       trusted-users = [ "root" ];
       experimental-features = [ "nix-command" "flakes" ];
       auto-optimise-store = true;
-      netrc-file = config.age.secrets.nix-netrc.path;
   };
 
     programs.nh = {
