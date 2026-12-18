@@ -1,4 +1,4 @@
-{ inputs, lib, pkgs, ... }:
+{ inputs, lib, ... }:
 let
   questRewardTypes = [ "4" "2" "3" "1" ];
   questTaskTypes = [
@@ -16,10 +16,17 @@ in
   programs.nixcord = {
     enable = true;
     discord = {
-      branches = [ "ptb" ];
-      openASAR.enable = false;
-      equicord.enable = true;
-      krisp.enable = true;
+      phoenix = {
+        enable = true;
+        clientMod = "sunbird";
+      };
+      electron = {
+        enable = true;
+        clientMod = "equicord";
+        branches = [ "ptb" ];
+        openASAR.enable = false;
+        krisp.enable = true;
+      };
     };
     config.plugins = {
       alwaysAnimate.enable = true;
@@ -28,44 +35,22 @@ in
       betterGifPicker.enable = true;
       betterSettings.enable = true;
       clearUrls.enable = true;
-      commandPalette = {
-        hotkey = [ ];
-      };
+      commandPalette.hotkey = [ ];
       copyEmojiMarkdown.enable = true;
       crashHandler.enable = true;
-      customTimestamps = {
-        formats = {
-          enable = false;
-        };
-      };
+      customTimestamps.formats.enable = false;
       experiments.enable = true;
       fixSpotifyEmbeds.enable = true;
       messageLogger.enable = true;
-      moreUserTags = {
-        tagSettings = {
-          administrator = {
-            enable = false;
-          };
-          chatModerator = {
-            enable = false;
-          };
-          moderator = {
-            enable = false;
-          };
-          moderatorStaff = {
-            enable = false;
-          };
-          owner = {
-            enable = false;
-          };
-          voiceModerator = {
-            enable = false;
-          };
-          webhook = {
-            enable = false;
-          };
-          enable = false;
-        };
+      moreUserTags.tagSettings = {
+        administrator.enable = false;
+        chatModerator.enable = false;
+        moderator.enable = false;
+        moderatorStaff.enable = false;
+        owner.enable = false;
+        voiceModerator.enable = false;
+        webhook.enable = false;
+        enable = false;
       };
       noTrack = {
         enable = true;
@@ -83,22 +68,27 @@ in
         questButtonBadgeCount = 9;
       };
       quickReply.enable = true;
-      randomVoice = {
-        keybind = [ ];
-      };
+      randomVoice.keybind = [ ];
       readAllNotificationsButton.enable = true;
       showHiddenChannels.enable = true;
       translate.enable = true;
-      vcNarrator = {
-        voice = null;
-      };
+      vcNarrator.voice = null;
     };
-    extraConfig.plugins = {
-      questify = {
-        autoCompleteQuestCombinations = lib.concatMap (
-          reward: map (task: "${reward}:${task}") questTaskTypes
-        ) questRewardTypes;
+    extraConfig.plugins.questify.autoCompleteQuestCombinations = lib.concatMap (
+      reward: map (task: "${reward}:${task}") questTaskTypes
+    ) questRewardTypes;
+    config.plugins.sunbird = {
+      anonymise-file-names = {
+        enable = true;
+        randomisedLength = 7;
       };
+      clear-urls.enable = true;
+      message-logger.enable = true;
+      permissions-viewer.enable = true;
+      questify.enable = true;
+      read-all.enable = true;
+      taptap.enable = true;
+      translate.enable = true;
     };
   };
 }

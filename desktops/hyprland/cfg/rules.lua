@@ -27,9 +27,8 @@ hl.layer_rule({
 
 -- Special workspaces (scratchpads)
 local scratchpads = {
-    discord  = { class = "^(discord-ptb|discord)$", cmd = "discordptb", float = true },
-    phoenix  = { class = "^com\\.discord\\.libdiscord$", cmd = "discord-phoenix", float = true },
-    twintail = { class = "^(twintaillauncher)$", cmd = "twintaillauncher", float = true, size = { 1200, 750 } },
+    discord  = { class = "^com\\.discord\\.libdiscord$", cmd = "discord-phoenix", float = true },
+    ["discord-electron"] = { class = "^(discord-ptb|discord)$", cmd = "discord-ptb", float = true },
     spotify  = { class = "^(Spotify|spotify)$",  cmd = "spotify" },
     steam    = { class = "^(Steam|steam)$",      cmd = "steam-ember" },
     btop     = { cmd = "kitty -e btop" },

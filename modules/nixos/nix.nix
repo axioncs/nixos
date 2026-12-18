@@ -10,9 +10,11 @@
   nix.settings = {
       extra-substituters = [
         "https://cache.numtide.com"
+        "https://chaostracer.cachix.org"
       ];
       extra-trusted-public-keys = [
         "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+        "chaostracer.cachix.org-1:Qm9wcuPN75g/UTdB++rM+ka52ER3G1uyvyFiP2yNAqY="
       ];
       trusted-users = [ "root" ];
       experimental-features = [ "nix-command" "flakes" ];

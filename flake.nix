@@ -41,20 +41,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    twintaillauncher = {
-      url = "github:axioncs/twintaillauncher-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     ember = {
       url = "github:axioncs/ember";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    discord-phoenix = {
-      url = "github:axioncs/phoenix-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
+    chaostracer = {
+      url = "github:axioncs/chaostracer";
     };
 
     snappy-switcher = {
