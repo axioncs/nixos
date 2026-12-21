@@ -10,6 +10,7 @@ local options = {
 	socket_path = "/tmp/mpvsocket",
 	use_static_socket_path = true,
 	autohide_threshold = 0,
+	ffmpeg_path = "ffmpeg",
 }
 opts.read_options(options, "discord")
 
@@ -77,12 +78,12 @@ local function extract_local_frame(filepath)
 	local tmpfile = "/tmp/mpv-discord-thumb.jpg"
 	local pad = "'pad=max(iw\\,ih):max(iw\\,ih):(ow-iw)/2:(oh-ih)/2:black'"
 	local cmd1 = string.format(
-		"ffmpeg -y -ss 10 -i %q -vframes 1 -vf " .. pad .. " -q:v 5 %q -loglevel quiet 2>/dev/null",
-		filepath, tmpfile
+		"%s -y -ss 10 -i %q -vframes 1 -vf " .. pad .. " -q:v 5 %q -loglevel quiet 2>/dev/null",
+		options.ffmpeg_path, filepath, tmpfile
 	)
 	local cmd2 = string.format(
-		"ffmpeg -y -i %q -vframes 1 -vf " .. pad .. " -q:v 5 %q -loglevel quiet 2>/dev/null",
-		filepath, tmpfile
+		"%s -y -i %q -vframes 1 -vf " .. pad .. " -q:v 5 %q -loglevel quiet 2>/dev/null",
+		options.ffmpeg_path, filepath, tmpfile
 	)
 	if os.execute(cmd1) ~= 0 then
 		os.execute(cmd2)

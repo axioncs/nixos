@@ -152,6 +152,7 @@ in
         socket_path = "/tmp/mpvsocket";
         use_static_socket_path = "yes";
         autohide_threshold = "0";
+        ffmpeg_path = "${pkgs.ffmpeg}/bin/ffmpeg";
       };
     };
   };

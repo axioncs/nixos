@@ -19,6 +19,7 @@ with pkgs;
   aria2
   imagemagick
   ffmpegthumbnailer
+  ffmpeg
   mkvtoolnix-cli
   gpu-screen-recorder
   feishin
