@@ -6,4 +6,6 @@ in {
   "nix-github-token.age".publicKeys = all;
   "aria2-rpc.age".publicKeys = all;
   "steamgriddb.age".publicKeys = all;
+  "pkgs-signing-key.age".publicKeys = [ mePq ];
+  "pkgs-signing-revoke.age".publicKeys = [ mePq ];
 }
