@@ -116,6 +116,16 @@ bottom_right({
     suppress_event   = "activate activatefocus",
 })
 
+-- Proton splash screens (untitled, e.g. Easy Anti-Cheat): the window is larger
+-- than the drawn image, so don't decorate the transparent area
+hl.window_rule({
+    match       = { class = "^steam_app_.*$", title = "^$" },
+    no_blur     = true,
+    no_shadow   = true,
+    no_anim     = true,
+    border_size = 0,
+})
+
 -- Fullscreen
 hl.window_rule({ match = { class = "^(Waydroid|gamescope)$" }, fullscreen = true })
 
