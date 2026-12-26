@@ -41,7 +41,6 @@ hl.bind(mod .. " + A", hl.dsp.workspace.toggle_special("aria"))
 
 --  Special workspaces (scratchpads)
 hl.bind(mod .. " + D", hl.dsp.workspace.toggle_special("discord"))
-hl.bind(mod2 .. " + D", hl.dsp.workspace.toggle_special("discord-electron"))
 hl.bind(mod .. " + S", hl.dsp.workspace.toggle_special("spotify"))
 hl.bind(mod .. " + SHIFT + S", hl.dsp.workspace.toggle_special("vpn"))
 hl.bind(mod .. " + G", hl.dsp.workspace.toggle_special("steam"))

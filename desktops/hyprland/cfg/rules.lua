@@ -27,8 +27,7 @@ hl.layer_rule({
 
 -- Special workspaces (scratchpads)
 local scratchpads = {
-    discord  = { class = "^com\\.discord\\.libdiscord$", cmd = "discord-phoenix", float = true },
-    ["discord-electron"] = { class = "^(discord-ptb|discord)$", cmd = "discord-ptb", float = true },
+    discord  = { class = "^(com\\.discord\\.libdiscord|discord-ptb|discord)$", cmd = "discord-phoenix", float = true },
     spotify  = { class = "^(Spotify|spotify)$",  cmd = "spotify" },
     steam    = { class = "^(Steam|steam)$",      cmd = "steam-ember" },
     btop     = { cmd = "kitty -e btop" },
@@ -48,12 +47,31 @@ for name, s in pairs(scratchpads) do
 end
 
 -- Launch app when a special workspace is created empty
+local skip_discord_autostart = false
+
 hl.on("workspace.created", function(ws)
     local name = ws.name:match("^special:(.+)$")
     local s = name and scratchpads[name]
-    if s and ws.is_empty then
+    if not s then return end
+
+    if name == "discord" and skip_discord_autostart then
+        skip_discord_autostart = false
+        return
+    end
+
+    if ws.is_empty then
         hl.exec_cmd(s.cmd)
     end
+end)
+
+-- Super+Alt+D: Equicord (PTB) in the discord workspace
+hl.bind(V.mod2 .. " + D", function()
+    local shown = hl.get_active_special_workspace()
+    if not (shown and shown.name == "special:discord") then
+        skip_discord_autostart = not hl.get_workspace("special:discord")
+        hl.dispatch(hl.dsp.workspace.toggle_special("discord"))
+    end
+    hl.exec_cmd("discord-ptb")
 end)
 
 -- Opacity
