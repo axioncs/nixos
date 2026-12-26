@@ -1,7 +1,7 @@
 { lib, ... }:
 
 {
-  programs.zen-browser.profiles = lib.genAttrs [ "default" "unstable" ] (_: {
+  programs.zen-browser.profiles.default = {
     settings = {
       "browser.theme.content-theme" = 2;
       "extensions.autoDisableScopes" = 0;
@@ -17,5 +17,5 @@
       "browser.urlbar.suggest.searches" = true;
       "media.peerconnection.enabled" = lib.mkForce true;
     };
-  });
+  };
 }
