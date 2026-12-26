@@ -52,14 +52,6 @@ end
 msg.info(("(mpv-ipc): %s"):format(socket_path))
 mp.set_property("input-ipc-server", socket_path)
 
--- ============================================================
--- Thumbnail resolution
--- Sets user-data/discord-thumbnail to either:
---   - A YouTube thumbnail https:// URL  (Go will download + upload to Discord)
---   - A local file path to a ffmpeg frame  (Go will read + upload to Discord)
---   - "mpv" as fallback (Go shows the registered mpv asset)
--- ============================================================
-
 local function get_youtube_id(url)
 	if not url then return nil end
 	return url:match("youtube%.com/watch%?.*v=([a-zA-Z0-9_%-]+)")
@@ -68,35 +60,27 @@ local function get_youtube_id(url)
 end
 
 local function extract_local_frame(filepath)
-	-- Extract a frame at 10s, fall back to first frame for short files
-	-- The pad filter centers the frame in a square canvas (pillarbox/letterbox)
-	-- so Discord doesn't crop the image. Commas in the filter must be escaped
-	-- with \ to prevent ffmpeg treating them as filter separators.
-	-- Use a fixed, stable path so the companion binary can reliably read the
-	-- frame. os.tmpname() produced a fresh name per extraction which raced with
-	-- the binary reading user-data/discord-thumbnail (file gone / replaced).
 	local tmpfile = "/tmp/mpv-discord-thumb.jpg"
-	local pad = "'pad=max(iw\\,ih):max(iw\\,ih):(ow-iw)/2:(oh-ih)/2:black'"
-	local cmd1 = string.format(
-		"%s -y -ss 10 -i %q -vframes 1 -vf " .. pad .. " -q:v 5 %q -loglevel quiet 2>/dev/null",
-		options.ffmpeg_path, filepath, tmpfile
-	)
-	local cmd2 = string.format(
-		"%s -y -i %q -vframes 1 -vf " .. pad .. " -q:v 5 %q -loglevel quiet 2>/dev/null",
-		options.ffmpeg_path, filepath, tmpfile
-	)
-	if os.execute(cmd1) ~= 0 then
-		os.execute(cmd2)
-	end
-	-- Verify file exists and has content
-	local f = io.open(tmpfile, "rb")
-	if f then
-		local size = f:seek("end")
-		f:close()
-		if size and size > 0 then
-			return tmpfile
+	local fit = "scale=1280:1280:force_original_aspect_ratio=decrease,pad=1280:1280:(ow-iw)/2:(oh-ih)/2:black"
+	os.remove(tmpfile)
+	for _, seek in ipairs({ "10", "0" }) do
+		mp.command_native({
+			name = "subprocess",
+			playback_only = false,
+			args = {
+				options.ffmpeg_path, "-y", "-loglevel", "quiet", "-ss", seek, "-i", filepath,
+				"-frames:v", "1", "-vf", fit, "-q:v", "5", tmpfile,
+			},
+		})
+		local f = io.open(tmpfile, "rb")
+		if f then
+			local size = f:seek("end")
+			f:close()
+			if size and size > 0 then
+				return tmpfile
+			end
+			os.remove(tmpfile)
 		end
-		os.remove(tmpfile)
 	end
 	return nil
 end
@@ -105,17 +89,14 @@ mp.register_event("file-loaded", function()
 	local path = mp.get_property("path")
 	if not path then return end
 
-	-- Reset to default while resolving
 	mp.set_property("user-data/discord-thumbnail", "mpv")
 
 	local yt_id = get_youtube_id(path)
 	if yt_id then
-		-- Pass the YouTube thumbnail URL — Go will download and upload it
 		local thumb_url = "https://img.youtube.com/vi/" .. yt_id .. "/hqdefault.jpg"
 		mp.set_property("user-data/discord-thumbnail", thumb_url)
 		msg.info("Discord thumbnail source (YouTube): " .. thumb_url)
 	else
-		-- Local file: extract a frame with ffmpeg, pass the temp file path to Go
 		mp.add_timeout(0.5, function()
 			msg.info("Discord: extracting thumbnail frame from local file...")
 			local frame_path = extract_local_frame(path)
@@ -128,10 +109,6 @@ mp.register_event("file-loaded", function()
 		end)
 	end
 end)
-
--- ============================================================
--- End thumbnail resolution
--- ============================================================
 
 local cmd = nil
 
