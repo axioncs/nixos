@@ -16,6 +16,7 @@ in
   programs.ember = {
     enable = true;
     cloudRemote = "gdrive";
+    cloudSync = true;
   };
   programs.steam = {
     enable = true;
