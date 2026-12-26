@@ -5,7 +5,7 @@
 
   programs.faugus-launcher = {
     enable = true;
-    runner = "proton-cachyos-v3";
+    runner = "proton-ge";
     steamGridDbKeyFile = osConfig.age.secrets.steamgriddb.path;
 
     settings = {
@@ -23,7 +23,7 @@
     presets = [
       "PROTON_ENABLE_WAYLAND=1"
       "gamescope -W 1920 -H 1200 -r 120 -f --adaptive-sync --"
-      "PROTON_FSR4_UPGRADE=1 PROTON_FSR4_RDNA3_UPGRADE=1"
+      "PROTON_FSR4_UPGRADE=1"
       "${config.home.homeDirectory}/.local/bin/linuwux"
       "WINEDLLOVERRIDES=\"dxgi=n,b\""
     ];

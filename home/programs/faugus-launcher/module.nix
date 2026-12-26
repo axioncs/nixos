@@ -19,7 +19,7 @@ in
 
     runner = mkOption {
       type = types.str;
-      default = "proton-cachyos-v3";
+      default = "proton-ge";
       description = "Directory name of the default Proton under compatibilitytools.d.";
     };
 

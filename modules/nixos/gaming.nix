@@ -1,7 +1,7 @@
 { pkgs, inputs, ... }:
 
 let
-  proton = pkgs.proton-cachyos-bin_x86_64_v3;
+  proton = pkgs.proton-ge-bin_edge;
 
   aula-s75pro = pkgs.writeShellScriptBin "aula-s75pro" ''
     export WINEPREFIX="$HOME/.local/share/aula-prefix"
