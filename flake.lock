@@ -150,11 +150,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798278009,
-        "narHash": "sha256-JEzMAI3aJG25S7/XQn1zKaU3+F3kGUQfzIEhTrrgfoM=",
+        "lastModified": 1798499496,
+        "narHash": "sha256-8JWLpbCYGIw/mQ8Dp8OKndElDJT37Y+Rsa3LvbFg+3U=",
         "owner": "axioncs",
         "repo": "ember",
-        "rev": "10d56cb7f585079d673705102b145145a4898216",
+        "rev": "47aabdba3ae8b6c0539802b3c0d725eefc17c490",
         "type": "github"
       },
       "original": {
@@ -166,11 +166,11 @@
     "ember-core": {
       "flake": false,
       "locked": {
-        "lastModified": 1798277778,
-        "narHash": "sha256-8z6kYOCm01mzzyysI/6aRAW1Yj8BLlNDIAjI85QcoFc=",
+        "lastModified": 1798499226,
+        "narHash": "sha256-cAgiuBp8JcE/QLDoWARno7/fgaHbJUh2bXUZ+Ky6rvE=",
         "ref": "ember",
-        "rev": "dae542d0df9f420468e14fb52a988807c2fd91ce",
-        "revCount": 1290,
+        "rev": "742f9616d7b63d9fca06e32a91c94ce2a38df430",
+        "revCount": 1291,
         "type": "git",
         "url": "https://github.com/axioncs/ember-core"
       },
@@ -350,11 +350,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798440319,
-        "narHash": "sha256-zLEO9E4lr1s0pCrr71zwb7yGcZ1xK524E61OrQLHy5M=",
+        "lastModified": 1798497204,
+        "narHash": "sha256-q5l9TLRwoDKOHAOA33PO8r5DW2i3SqUd/M6McCFeCz0=",
         "owner": "axioncs",
         "repo": "hermes-nix",
-        "rev": "e0528b7468dcbf41a2edac3161ac10bb838bd73a",
+        "rev": "9058a1692c8d91fd40a50b180250c0c48d6718d7",
         "type": "github"
       },
       "original": {
@@ -435,11 +435,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1798431584,
-        "narHash": "sha256-J2tTnOhIxEk021mAranxNY6mC247Y0NgMwEJjRXYt94=",
+        "lastModified": 1798485089,
+        "narHash": "sha256-BsTsnFB0bbH+8i+KBM22BT6bE0XtDzTqwv2KytXBFkk=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "9380e09375d8979d0f10c3f59be29fc4bc6ce946",
+        "rev": "62d69db4e44ecd9a13f10be455d20edb50cf16fc",
         "type": "github"
       },
       "original": {
