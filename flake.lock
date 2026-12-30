@@ -113,11 +113,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798572798,
-        "narHash": "sha256-tYgu5hbnlm0U4FeBOARAewCToSAv09UfZWgA5NclJ1I=",
+        "lastModified": 1798586200,
+        "narHash": "sha256-0kG2EMfXWjObVCwNSvnnduU7oxaEBN4e160il7LMRXU=",
         "owner": "Rishabh5321",
         "repo": "custom-packages-flake",
-        "rev": "1a2def2f6867f9aeb7712412e0b44acb119493f5",
+        "rev": "16549a753068b575c337559d3db831b5b4b81c8f",
         "type": "github"
       },
       "original": {
@@ -188,11 +188,11 @@
       },
       "locked": {
         "dir": "pkgs/firefox-addons",
-        "lastModified": 1798516967,
-        "narHash": "sha256-rxBGFfR+mlelFjalHEVWAyf3+qpbSZ2xsjXK6g9lIv0=",
+        "lastModified": 1798603366,
+        "narHash": "sha256-qzhyEfn1cKGQIatL2mHv4y3/eiC8HXnZsqJs67DJISg=",
         "ref": "refs/heads/master",
-        "rev": "d8c7b1322b210d27ad76bf94ed9b786c989c586d",
-        "revCount": 5122,
+        "rev": "84b8bceed65384d33c5bc09eedd6858942c3755b",
+        "revCount": 5123,
         "type": "git",
         "url": "https://gitlab.com/rycee/nur-expressions.git"
       },
@@ -350,11 +350,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798528515,
-        "narHash": "sha256-BKqCH74SuESQwGJ1rbtzZ6aw/Gez927pnGUL4Q3oGXM=",
+        "lastModified": 1798574470,
+        "narHash": "sha256-8r1ic/GHVrj9Updf04f3f0qfQd4b/o+WbcrVvwDbAtk=",
         "owner": "axioncs",
         "repo": "hermes-nix",
-        "rev": "629c4c4caedb9d936a868a79180976d0439d3cfa",
+        "rev": "4fc5ae2d5621dfd30ecc4117ab862c8e951cccb4",
         "type": "github"
       },
       "original": {
@@ -391,11 +391,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798573129,
-        "narHash": "sha256-+akzL40jdH0rJhOE1eeWabsnyaHXvb7yHxktn0v2xb4=",
+        "lastModified": 1798600324,
+        "narHash": "sha256-vrKkGYfUm3oPQJMbPNaSaJgMY5vc8FnmfkAmEY7L2Bc=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "20766afc95ef131102f8711d0f8f3b36afcb716d",
+        "rev": "8f0de8fd48aba2406b21f8b00e989374415726c8",
         "type": "github"
       },
       "original": {
@@ -435,11 +435,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1798526466,
-        "narHash": "sha256-lQQpjU4GsiFj+jsCiTn3hmOQe3ViYuB/1702+7zBO0g=",
+        "lastModified": 1798573201,
+        "narHash": "sha256-yiUUukkZ+CZPMxHxX2/8JsstZwsWDlLjbb5ixC9WGTQ=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "22ff4c1823e70eab4fa84be7f6c0ad61d11d38ee",
+        "rev": "2e17152f18e633e8cc58872c85b6d10eb00f08dd",
         "type": "github"
       },
       "original": {
@@ -916,11 +916,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798444664,
-        "narHash": "sha256-6A6taTouYtyB6iraxAhXvph37ZFPb1MfM7+GJzTbKDo=",
+        "lastModified": 1798587176,
+        "narHash": "sha256-MqTXQ0rRh9R+JGHTZ9pncm7l1NnYh0gVIaKrpAuguLY=",
         "owner": "0xc000022070",
         "repo": "zen-browser-flake",
-        "rev": "9239ea01dc0f5a652df6a1e3119df34112a11c63",
+        "rev": "ab3b9154613f16249f62cd976f18da54107cdad6",
         "type": "github"
       },
       "original": {
