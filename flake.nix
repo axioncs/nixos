@@ -60,11 +60,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    qylock = {
-      url = "github:axioncs/qylock";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -105,7 +100,6 @@
       agenix,
       lanzaboote,
       chaotic,
-      qylock,
       ember,
       ...
     }@inputs:
@@ -140,7 +134,6 @@
           home-manager.nixosModules.home-manager
           chaotic.nixosModules.default
           lanzaboote.nixosModules.lanzaboote
-          qylock.nixosModules.default
           agenix.nixosModules.default
           ember.nixosModules.default
 

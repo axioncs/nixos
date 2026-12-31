@@ -14,30 +14,37 @@ let
     cp ${config.programs.umbriel.package}/share/wayland-sessions/umbriel.desktop \
        $out/share/wayland-sessions/
   '';
+
+  video = ../../assets/sddm/login.mp4;
+
+  sddmTheme = (pkgs.sddm-astronaut.override {
+    embeddedTheme = "hyprland_kath";
+    themeConfig.Background = "Backgrounds/login.mp4";
+  }).overrideAttrs (old: {
+    installPhase = old.installPhase + ''
+      chmod u+w $out/share/sddm/themes/sddm-astronaut-theme/Backgrounds
+      cp ${video} $out/share/sddm/themes/sddm-astronaut-theme/Backgrounds/login.mp4
+    '';
+  });
 in
 {
-  services.displayManager.sddm.enable = true;
-  services.displayManager.sddm.wayland.enable = true;
-  services.displayManager.sddm.wayland.compositor = "kwin";
+  services.displayManager.sddm = {
+    enable = true;
+    package = pkgs.kdePackages.sddm;
+    wayland.enable = true;
+    wayland.compositor = "kwin";
+    theme = "sddm-astronaut-theme";
+    extraPackages = [ sddmTheme pkgs.kdePackages.qtmultimedia ];
+    settings.Theme = {
+      CursorTheme = "Bibata-Modern-Ice";
+      CursorSize = "20";
+    };
+  };
+
   services.displayManager.sessionPackages = lib.mkForce [ hyprlandSession umbrielSession ];
 
-  services.displayManager.sddm.settings.Theme = {
-    CursorTheme = "Bibata-Modern-Ice";
-    CursorSize = "20";
-  };
-
-  programs.qylock = {
-    enable = true;
-    theme = "Lain";
-  };
-
-  environment.systemPackages = with pkgs; [
-    gst_all_1.gstreamer
-    gst_all_1.gst-plugins-base
-    gst_all_1.gst-plugins-good
-    gst_all_1.gst-plugins-bad
-    gst_all_1.gst-plugins-ugly
-  ];
+  environment.systemPackages = [ sddmTheme ];
+  fonts.packages = [ sddmTheme ];
 
   environment.etc."sddm.conf.d/virtualkeyboard.conf".text = ''
     [General]
